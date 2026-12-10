@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+    <meta name="author" content="kabalts">
+
+
+
+    <meta name="description" content=" ">
+
+
+
+
+
+<title>MVSP-SegmentedDP | Kabalts&#39;s Blog</title>
+
+
+
+    <link rel="icon" href="/kabalts.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/frame.js"></script>
+    
+
+
+
+
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+
+
+
+
+  <!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            
+            
+            <img class="logo-img" src="/kabalts.png" alt="logo_image" loading="lazy">
+          
+        </a>
+      </div>
+
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        Menu
+      </div>
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">Home</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">Archive</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/covers/">Covers</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/tag/">Tag</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/categories/gallery/">Gallery</a>
+              </li> 
+                   
+          
+          
+            <li class="menu-item search-btn">
+              <a href="#">Search</a>
+            </li>
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+      <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="tag-list">
+            
+                
+                    <span class="post-tag">
+                        <a href="/tags/algorithm/">
+                            algorithm
+                        </a>
+                    </span>    
+                           
+            
+        </div>
+        <div class="post-title">
+            
+            
+                MVSP-SegmentedDP
+            
+            
+        </div>
+        <span class="post-date">
+            Dec 10, 2026
+        </span>
+    </div>
+    <div class="post-img">
+        
+            
+            
+            <img src="/covers/%E5%A7%AB%E5%B4%8E%E8%8E%89%E6%B3%A21@SuohSummer.jpg" alt="featured_image" loading="lazy">
+              
+    </div>
+</div>
+    <div class="post-content">
+    <h1 id="最大价值子序列-Max-Value-Subsequence"><a href="#最大价值子序列-Max-Value-Subsequence" class="headerlink" title="最大价值子序列 Max Value Subsequence"></a>最大价值子序列 Max Value Subsequence</h1><p>以卡码网上的一道题为例<br><a target="_blank" rel="noopener" href="https://kamacoder.com/problempage.php?pid=1031">字符串的最大价值</a></p>
+<h2 id="题目描述"><a href="#题目描述" class="headerlink" title="题目描述"></a>题目描述</h2><p>给定一个字符串 S（S.lenth &lt; 5000），只包含 0 和 1 两个数字，下标从 1 开始，设第 i 位的价值为 vali，则vali的定义如下：<br>当 i &#x3D; 1 时：val1 &#x3D; 1；<br>当 i &gt; 1 时：<br>    若Si !&#x3D; S(i - 1)：vali &#x3D; 1，<br>    若Si &#x3D;&#x3D; S(i - 1)：vali &#x3D; val(i - 1) + 1；<br>字符串 S 的总价值等于 val1 + val2 + … + valn（n为字符串 S 的长度）。<br>你可以任意删除字符串 S 中的任意字符，使得字符串 S 的总价值能够达到最大。</p>
+<h2 id="输入描述"><a href="#输入描述" class="headerlink" title="输入描述"></a>输入描述</h2><p>输入只有一行，为字符串 S</p>
+<h2 id="输出描述"><a href="#输出描述" class="headerlink" title="输出描述"></a>输出描述</h2><p>输出一个整数代表答案</p>
+<h2 id="输入示例"><a href="#输入示例" class="headerlink" title="输入示例"></a>输入示例</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">010101</span><br></pre></td></tr></table></figure>
+
+<h2 id="输出示例"><a href="#输出示例" class="headerlink" title="输出示例"></a>输出示例</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">7</span><br></pre></td></tr></table></figure>
+
+<h2 id="提示信息"><a href="#提示信息" class="headerlink" title="提示信息"></a>提示信息</h2><p>删除一些字符后，S变为 0001 或 0111 时能够达到最大价值。</p>
+<h2 id="解答"><a href="#解答" class="headerlink" title="解答"></a>解答</h2><p>全为0和1的字符串可以分为各个长度不等的段，段内的字符全部相同。<br>显然，一段0或者1是否应该被删除与其前后的各个段长和这段自己的段长息息相关。</p>
+<p>考虑使用<code>分段动态规划</code>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">定义一个二维数组dp，两行n列，n为字符串长度加一，dp[tag][i]表示以tag结尾时，</span><br><span class="line">s的前i个元素中的子序列的最大价值，初始时全为0</span><br><span class="line">1. 当s[i]不使用时，更新dp[tag][i+1]的值为dp[tag][i]（01都更新）</span><br><span class="line">2. 当s[i]使用时，显然以s[i]结尾，更新dp[s[i]][i]，更新方法为3</span><br><span class="line">3. 选定以l个s[i]结尾，则最后一段的总价值为l*(l+1)/2，及最后一段的第一个元素的位置是k，</span><br><span class="line">因为是以l个s[i]结尾，所以前面的部分以非s[i]（记为-s[i]）结尾，即前面的最大总价值为</span><br><span class="line">dp[-s[i]][k-1]，更新dp[s[i]][i] = max(dp[s[i]][i], dp[-s[i]][k-1] + l*(l+1)/2)，</span><br><span class="line">依次向前搜索所有l的可能情况，取总价值大的</span><br><span class="line">4. 回到1，更新s的下一个元素直到更新完，dp[0][n]和dp[1][n]中的较大值即为所求</span><br></pre></td></tr></table></figure>
+
+<p>具体解答如下：</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;algorithm&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    string s;</span><br><span class="line">    <span class="built_in">getline</span>(cin, s);</span><br><span class="line">    <span class="type">int</span> n = s.<span class="built_in">size</span>();</span><br><span class="line">    vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; <span class="built_in">dp</span>(<span class="number">2</span>, <span class="built_in">vector</span>&lt;<span class="type">int</span>&gt;(n<span class="number">+1</span>, <span class="number">0</span>));</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; ++i) &#123;</span><br><span class="line">        dp[<span class="number">0</span>][i<span class="number">+1</span>] = dp[<span class="number">0</span>][i];</span><br><span class="line">        dp[<span class="number">1</span>][i<span class="number">+1</span>] = dp[<span class="number">1</span>][i];</span><br><span class="line">        <span class="type">int</span> counter = <span class="number">0</span>;</span><br><span class="line">        <span class="type">int</span> tag = s[i] - <span class="string">&#x27;0&#x27;</span>;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = i; j &gt;= <span class="number">0</span> ; j--) &#123;</span><br><span class="line">            <span class="keyword">if</span> (s[j] == s[i]) &#123;</span><br><span class="line">                counter++;</span><br><span class="line">                dp[tag][i<span class="number">+1</span>] = <span class="built_in">max</span>(dp[(tag<span class="number">+1</span>)%<span class="number">2</span>][j] + counter*(counter<span class="number">+1</span>)/<span class="number">2</span>, dp[tag][i<span class="number">+1</span>]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    cout &lt;&lt; <span class="built_in">max</span>(dp[<span class="number">0</span>][n], dp[<span class="number">1</span>][n]) &lt;&lt; endl;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+</div> 
+
+<script>
+    window.onload = detectors();
+</script>
+    
+
+
+<div class="post-footer">
+    <div class="h-line-primary"></div>
+    <nav class="post-nav">
+        <div class="prev-item">
+           
+                <div class="icon arrow-left"></div>
+                <div class="post-link">
+                    <a href="/2026/12/07/SPP-Dijkstra/">SPP-Dijkstra</a>
+                </div>
+            
+        </div>
+        <div class="next-item">
+            
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="post-comment">
+
+     
+
+     
+    
+    
+
+</div>
+     
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+                
+                
+                <a target="_blank" rel="noopener" href="https://www.zhihu.com/people/kabalts">
+                    © kabalts
+                </a> | 
+            
+            
+                Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+      <div class="search-popup">
+    <div class="search-popup-overlay">  
+    </div>
+    <div class="search-popup-window" >
+        <div class="search-header">
+            <div class="search-input-container">
+              <input autocomplete="off" autocapitalize="off" maxlength="80"
+                     placeholder="Search Anything" spellcheck="false"
+                     type="search" class="search-input">
+            </div>
+            <div class="search-close-btn">
+                <div class="icon close-btn"></div>
+            </div>
+        </div>
+        <div class="search-result-container">
+        </div>
+    </div>
+</div>
+
+<script>
+    const searchConfig = {
+        path             : "/search.xml",
+        top_n_per_article: "1",
+        unescape         : "false",
+        trigger: "auto",
+        preload: "false"
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.4.0/dist/search.js"></script>
+<script src="/js/search.js"></script>
+    
+    
+
+  </body>
+</html>
