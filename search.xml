@@ -465,6 +465,43 @@
       </tags>
   </entry>
   <entry>
+    <title>SPP-BFS</title>
+    <url>/2026/12/18/SPP-BFS/</url>
+    <content><![CDATA[<h1 id="最短路径问题-Shortest-Path-Problem"><a href="#最短路径问题-Shortest-Path-Problem" class="headerlink" title="最短路径问题 Shortest Path Problem"></a>最短路径问题 Shortest Path Problem</h1><p>以卡码网上的一道题为例<br><a href="https://kamacoder.com/problempage.php?pid=1040">到达目的地的最短距离</a></p>
+<h2 id="题目描述"><a href="#题目描述" class="headerlink" title="题目描述"></a>题目描述</h2><p>在数轴上，有一个点（坐标为x）可以移动。</p>
+<p>这个点遵循移动规则如下： </p>
+<ol>
+<li>在数轴上向前移动一格，即 x &#x3D; x + 1</li>
+<li>在数轴上向后移动一格，即 x &#x3D; x - 1</li>
+<li>在数轴上移动到当前位置数值的两倍：即 x &#x3D; x * 2</li>
+</ol>
+<p>现这个点在原点，求将这个点移动到位置 X 所需要的最少移动次数。</p>
+<h2 id="输入描述"><a href="#输入描述" class="headerlink" title="输入描述"></a>输入描述</h2><p>输入仅有一个整数，代表位置 X。</p>
+<h2 id="输出描述"><a href="#输出描述" class="headerlink" title="输出描述"></a>输出描述</h2><p>输出一个整数，代表最少移动次数。</p>
+<h2 id="输入示例"><a href="#输入示例" class="headerlink" title="输入示例"></a>输入示例</h2><figure class="highlight text"><table><tr><td class="code"><pre><span class="line">3</span><br></pre></td></tr></table></figure>
+
+<h2 id="输出示例"><a href="#输出示例" class="headerlink" title="输出示例"></a>输出示例</h2><figure class="highlight text"><table><tr><td class="code"><pre><span class="line">3</span><br></pre></td></tr></table></figure>
+
+<h2 id="提示信息"><a href="#提示信息" class="headerlink" title="提示信息"></a>提示信息</h2><p>数据范围：X 为非零整数</p>
+<h2 id="解答"><a href="#解答" class="headerlink" title="解答"></a>解答</h2><p>其实立马就能想到<code>BFS</code>，即每轮让队列的每个位置出队，再让每个位置对应的三个下一个位置都进队</p>
+<p>不过，对于很大的<code>X</code>而言<code>BFS</code>的时间复杂度算不上好</p>
+<p>具体解答如下</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;queue&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">getMinMoveTime</span><span class="params">(<span class="type">const</span> <span class="type">int</span> location)</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> counter = <span class="number">0</span>;</span><br><span class="line">    queue&lt;<span class="type">int</span>&gt; q;</span><br><span class="line">    q.<span class="built_in">push</span>(<span class="number">0</span>);</span><br><span class="line">    <span class="keyword">while</span> (!q.<span class="built_in">empty</span>()) &#123;</span><br><span class="line">        <span class="type">int</span> n = q.<span class="built_in">size</span>();</span><br><span class="line">        <span class="keyword">while</span> (n--) &#123;</span><br><span class="line">            <span class="type">int</span> t = q.<span class="built_in">front</span>();</span><br><span class="line">            <span class="keyword">if</span> (t == location)</span><br><span class="line">                <span class="keyword">return</span> counter;</span><br><span class="line">            q.<span class="built_in">pop</span>();</span><br><span class="line">            q.<span class="built_in">push</span>(t<span class="number">-1</span>);</span><br><span class="line">            q.<span class="built_in">push</span>(t<span class="number">+1</span>);</span><br><span class="line">            q.<span class="built_in">push</span>(t*<span class="number">2</span>);</span><br><span class="line">        &#125;</span><br><span class="line">        counter++;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> location;</span><br><span class="line">    cin &gt;&gt; location;</span><br><span class="line">    cout &lt;&lt; <span class="built_in">getMinMoveTime</span>(location) &lt;&lt; endl;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这种方式显然是糟糕的，因为会有大量已经出队的元素再次入队，空间复杂度糟糕（直接提交会内存超限）</p>
+<p>为此可以考虑采用标志位标记已访问的元素，但是非零元素标志数组的大小显然不止<code>location</code>个，<br>最短路径上很可能会经过大于<code>location</code>的元素，不过有个简单的上界是很容易想到的，即<code>2*location</code><br>再考虑<code>location</code>为负数的情况，标志数组的大小不会超过<code>4*location+1</code>（实际上只会用一半）</p>
+<figure class="highlight cpp"><table><tr><td class="code"><pre><span class="line"><span class="function"><span class="type">int</span> <span class="title">abs</span><span class="params">(<span class="type">int</span> t)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">return</span> t &gt; <span class="number">0</span> ? t : -t;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">getMinMoveTime</span><span class="params">(<span class="type">const</span> <span class="type">int</span> location)</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> counter = <span class="number">0</span>;</span><br><span class="line">    <span class="type">int</span> boundray = <span class="built_in">abs</span>(location)*<span class="number">2</span>;</span><br><span class="line">    <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">visited</span><span class="params">(boundray*<span class="number">2</span><span class="number">+1</span>, <span class="number">0</span>)</span></span>;</span><br><span class="line">    queue&lt;<span class="type">int</span>&gt; q;</span><br><span class="line">    q.<span class="built_in">push</span>(<span class="number">0</span>);</span><br><span class="line">    visited[boundray] = <span class="number">1</span>;</span><br><span class="line">    <span class="keyword">while</span> (!q.<span class="built_in">empty</span>()) &#123;</span><br><span class="line">        <span class="type">int</span> n = q.<span class="built_in">size</span>();</span><br><span class="line">        <span class="keyword">while</span> (n--) &#123;</span><br><span class="line">            <span class="type">int</span> t = q.<span class="built_in">front</span>();</span><br><span class="line">            q.<span class="built_in">pop</span>();</span><br><span class="line">            <span class="keyword">if</span> (t == location) <span class="keyword">return</span> counter;</span><br><span class="line">            <span class="type">int</span> next[<span class="number">3</span>] = &#123;t<span class="number">-1</span>, t<span class="number">+1</span>, <span class="number">2</span>*t&#125;;</span><br><span class="line">            <span class="keyword">for</span> (<span class="type">int</span> m : next) &#123;</span><br><span class="line">                <span class="keyword">if</span> (m &gt;= -boundray &amp;&amp; m &lt;= boundray </span><br><span class="line">                &amp;&amp; visited[m+boundray] == <span class="number">0</span>) &#123;</span><br><span class="line">                        visited[m+boundray] = <span class="number">1</span>;</span><br><span class="line">                        q.<span class="built_in">push</span>(m);</span><br><span class="line">                    &#125;</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        counter++;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>当然，<code>location</code>取相反数时，最短路径长度显然是相等的，由此可以考虑直接<br>求<code>abs(location)</code>的情况，还能缩短标志数组的长度，此处不多赘述<br>此外还能考虑剪枝优化因为<code>t-1, t+1, 2*t</code>中太大的应该直接舍弃，<br>但是总体上并不会优化很多，因为当他们很大的时候其实已经快要求出正确解了</p>
+<p>尽管已经尽可能优化了但是时间复杂度和空间复杂度还是不算好，提交之后就会发现内存占<br>用和运行时间并不好。本题使用朴素动态规划显然也是可行的，但时间复杂度还是<code>O(n)</code>不算优秀。<br>更好的解法是动态规划+贪心作出局部最优决策，会在以后说明</p>
+]]></content>
+      <categories>
+        <category>gallery</category>
+      </categories>
+      <tags>
+        <tag>algorithm</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>tag</title>
     <url>/tag/index.html</url>
     <content><![CDATA[]]></content>
