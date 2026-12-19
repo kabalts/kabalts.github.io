@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+    <meta name="author" content="kabalts">
+
+
+
+    <meta name="description" content=" ">
+
+
+
+
+
+<title>SPP-Greedy | Kabalts&#39;s Blog</title>
+
+
+
+    <link rel="icon" href="/kabalts.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/frame.js"></script>
+    
+
+
+
+
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+
+
+
+
+  <!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            
+            
+            <img class="logo-img" src="/kabalts.png" alt="logo_image" loading="lazy">
+          
+        </a>
+      </div>
+
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        Menu
+      </div>
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">Home</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">Archive</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/covers/">Covers</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/tag/">Tag</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/categories/gallery/">Gallery</a>
+              </li> 
+                   
+          
+          
+            <li class="menu-item search-btn">
+              <a href="#">Search</a>
+            </li>
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+      <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="tag-list">
+            
+                
+                    <span class="post-tag">
+                        <a href="/tags/algorithm/">
+                            algorithm
+                        </a>
+                    </span>    
+                           
+            
+        </div>
+        <div class="post-title">
+            
+            
+                SPP-Greedy
+            
+            
+        </div>
+        <span class="post-date">
+            Dec 19, 2026
+        </span>
+    </div>
+    <div class="post-img">
+        
+            
+            
+            <img src="/covers/%E8%AF%BA%E4%BA%9A%E4%BC%98%E9%A6%99@tocotoco365.jpg" alt="featured_image" loading="lazy">
+              
+    </div>
+</div>
+    <div class="post-content">
+    <h1 id="最短路径问题-Shortest-Path-Problem"><a href="#最短路径问题-Shortest-Path-Problem" class="headerlink" title="最短路径问题 Shortest Path Problem"></a>最短路径问题 Shortest Path Problem</h1><p>续之前的博客<br><a target="_blank" rel="noopener" href="https://kamacoder.com/problempage.php?pid=1040">到达目的地的最短距离</a></p>
+<h2 id="题目描述"><a href="#题目描述" class="headerlink" title="题目描述"></a>题目描述</h2><p>在数轴上，有一个点（坐标为x）可以移动。</p>
+<p>这个点遵循移动规则如下： </p>
+<ol>
+<li>在数轴上向前移动一格，即 x &#x3D; x + 1</li>
+<li>在数轴上向后移动一格，即 x &#x3D; x - 1</li>
+<li>在数轴上移动到当前位置数值的两倍：即 x &#x3D; x * 2</li>
+</ol>
+<p>现这个点在原点，求将这个点移动到位置 X 所需要的最少移动次数。</p>
+<h2 id="输入描述"><a href="#输入描述" class="headerlink" title="输入描述"></a>输入描述</h2><p>输入仅有一个整数，代表位置 X。</p>
+<h2 id="输出描述"><a href="#输出描述" class="headerlink" title="输出描述"></a>输出描述</h2><p>输出一个整数，代表最少移动次数。</p>
+<h2 id="输入示例"><a href="#输入示例" class="headerlink" title="输入示例"></a>输入示例</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">3</span><br></pre></td></tr></table></figure>
+
+<h2 id="输出示例"><a href="#输出示例" class="headerlink" title="输出示例"></a>输出示例</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">3</span><br></pre></td></tr></table></figure>
+
+<h2 id="提示信息"><a href="#提示信息" class="headerlink" title="提示信息"></a>提示信息</h2><p>数据范围：X 为非零整数</p>
+<h2 id="解答"><a href="#解答" class="headerlink" title="解答"></a>解答</h2><p>之前是采用<code>BFS</code>解决的这个问题，时间复杂度是<code>O(n)</code>，但空间复杂度是很差的，因为每一步的决策都相当于更新所有可能的下一个位置，所以可以考虑优化每一步的决策</p>
+<h3 id="贪心"><a href="#贪心" class="headerlink" title="贪心"></a>贪心</h3><p>粗略地说，当到<code>location</code>距离很大时，我们应当“优先”进行<code>*2</code>操作，不过这里的“优先”并非绝对的优先，因为进行<code>*2</code>操作前可能会进行<code>+1</code>或<code>-1</code>的微调：<br>比如<code>location = 6</code>应该进行</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">+1  1  // 离 6 很远，“优先” *2</span><br><span class="line">*2  2  // 离 6 很远，“优先” *2</span><br><span class="line">+1  3  // 先微调</span><br><span class="line">*2  6  // 再 *2 得到 6</span><br></pre></td></tr></table></figure>
+
+<p>更严谨地说，为了使<code>steps</code>最小：</p>
+<ol>
+<li>当<code>location = 0</code>时，显然<code>steps = 0</code></li>
+<li>当<code>location</code>为奇数时，最后一步必然是<code>+1</code>或<code>-1</code>，即必然由偶数得到奇数</li>
+<li>当<code>location</code>为偶数时，应当是经过若干步得到<code>location/2</code>，再由其<code>*2</code>得到<code>location</code></li>
+</ol>
+<p>下面证明为什么<code>location</code>为偶数时如此操作才会使<code>steps</code>最小：<br><strong>引理</strong> 任意正偶数一定可以写成唯一的<code>2^n ± 2^m</code>或<code>2^n</code>（很显然的事实，这里不多赘述）</p>
+<ol>
+<li>对于偶数<code>num = 2^n ± 2^m</code>(n &gt; m)，其中<code>2^m</code>应由一步微调得到即<code>num = (2^a ± 1) * 2^b</code>其中<code>a = n ± m</code>，<code>b = m</code>，所以对于偶数<code>steps = a + b + 2</code>，第一步必然是<code>+1</code>，再经过<code>a</code>步<code>*2</code>，再经过一步<code>± 1</code>，最后执行<code>b</code>步<code>*2</code>。<br>若存在更小的<code>steps</code>得到<code>num</code>，即<code>steps &lt;= a + b + 1</code>：<br>当<code>num = (2^a + 1) * 2^b</code>，第一步必然是<code>+1</code>（这是显然的），所以最大只能得到<code>2^(a+b)</code>，不成立；<br>当<code>num = (2^a - 1) * 2^b</code>，第一步必然是<code>+1</code>，而经过<code>a+b</code>步<code>*2</code>得到的结果显然不是<code>num</code>，所以一定有至少一步<code>+1</code>或<code>-1</code>，且一定不会是第二步，否则会归零或等效于<code>*2</code>，由此得到的最大的数是<code>n = 3*2^(a+b-2)</code>，<code>num - n = 4*2^(a+b-2) - 2^b - 3*2^(a+b-2) = 2^(a+b-2) - 2^b</code>。所以当<code>a &gt; 2</code>时任然达不到要求；当<code>a = 2</code>时，<code>num = 3*2^b = 2^(b+1) + 2^b</code>，应当优先归到上一种形式；当a &#x3D; 1时不符合<code>num = 2^n ± 2^m</code>(n &gt; m)的形式；</li>
+<li>对于偶数<code>num = 2^n</code>，显然至少要<code>n+1</code>步，否则达不到<code>2^n</code><br>综上，<code>location</code>为偶数时如此操作才会使<code>steps</code>最小</li>
+</ol>
+<p>所以对于偶数，应当让<code>location</code>反复<code>/2</code>，直到得到1结束或其他奇数<code>t</code>，然后<code>t</code>进行<code>± 1</code>，再反复<code>/2</code>，直到得到1结束，<code>steps</code>等于操作的次数加一（第一步是<code>+1</code>）。那么<code>t</code>到底是<code>+1</code>还是<code>-1</code>呢？显然得到的<code>t</code>如果是<code>2^a + 1</code>应该<code>-1</code>，如果是<code>2^a - 1</code>应该<code>+1</code>。而如果<code>t = 1(mod 4)</code>则是是<code>2^a + 1</code>的形式，<code>t = 3(mod 4)</code>则是是<code>2^a - 1</code>，其中<code>3</code>是例外，即<code>t = 3</code>时，应执行<code>-1</code>再反复<code>/2</code>，得到1结束。对于奇数<code>n</code>，有<code>steps = min(f(n+1), f(n-1))</code>，更具体地说：对于<code>4k + 1</code>型奇数，<code>f(4k) = 1 + f(2k)</code>，<code>f(4k+2) = 1 + f(2k+1)</code>，所以<code>f(4k+1) = 1 + min(f(4k), f(4k+2)) = 2 + min(f(2k), f(2k+1))</code>，而<code>|f(2k+2) - f(2k)| &lt;= 1</code>（微调时间不同或多一次<code>*2</code>且反向微调），所以<code>f(2k+1) + 1 &gt; f(2k)</code>（不取等是因为不可能由奇数跳到偶数操作次数会减少），故<code>f(4k+1) = 2 + min(f(2k), f(2k+1)) &gt; 2 + min(f(2k), f(2k)-1) = f(2k) + 1</code>即<code>f(4k+1) &gt;= f(2k) + 2</code>，表到达<code>4k+1</code>的操作次数下限可以是由<code>2k</code>先<code>*2</code>再<code>+1</code>，故反向操作时<code>-1</code>不劣于<code>+1</code>；同理对于<code>4k + 3</code>型奇数，反向操作时<code>+1</code>不劣于<code>-1</code></p>
+<p>总结：能<code>/2</code>就<code>/2</code>，否则<code>4k+1</code>型优先<code>-1</code>，<code>4k+3</code>优先<code>+1</code>，且<code>3</code>是例外，<code>3</code>优先<code>-1</code></p>
+<p>具体解答如下</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;algorithm&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">getMinMoveTime</span><span class="params">(<span class="type">int</span> location)</span> </span>&#123;</span><br><span class="line">    <span class="keyword">if</span> (location == <span class="number">0</span>) <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">    location = <span class="built_in">abs</span>(location);</span><br><span class="line">    <span class="type">int</span> steps = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">while</span> (location &gt; <span class="number">0</span>) &#123;</span><br><span class="line">        <span class="keyword">if</span> (location % <span class="number">2</span> == <span class="number">0</span>) </span><br><span class="line">            location /= <span class="number">2</span>;</span><br><span class="line">        <span class="keyword">else</span> <span class="keyword">if</span> (location % <span class="number">4</span> == <span class="number">1</span> || </span><br><span class="line">                 location == <span class="number">3</span>)</span><br><span class="line">            location--;</span><br><span class="line">        <span class="keyword">else</span> location++;</span><br><span class="line">        steps++;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> steps;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> location;</span><br><span class="line">    cin &gt;&gt; location;</span><br><span class="line">    cout &lt;&lt; <span class="built_in">getMinMoveTime</span>(location) &lt;&lt; endl;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+</div> 
+
+<script>
+    window.onload = detectors();
+</script>
+    
+
+
+<div class="post-footer">
+    <div class="h-line-primary"></div>
+    <nav class="post-nav">
+        <div class="prev-item">
+           
+                <div class="icon arrow-left"></div>
+                <div class="post-link">
+                    <a href="/2026/12/18/SPP-BFS/">SPP-BFS</a>
+                </div>
+            
+        </div>
+        <div class="next-item">
+            
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="post-comment">
+
+     
+
+     
+    
+    
+
+</div>
+     
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+                
+                
+                <a target="_blank" rel="noopener" href="https://www.zhihu.com/people/kabalts">
+                    © kabalts
+                </a> | 
+            
+            
+                Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+      <div class="search-popup">
+    <div class="search-popup-overlay">  
+    </div>
+    <div class="search-popup-window" >
+        <div class="search-header">
+            <div class="search-input-container">
+              <input autocomplete="off" autocapitalize="off" maxlength="80"
+                     placeholder="Search Anything" spellcheck="false"
+                     type="search" class="search-input">
+            </div>
+            <div class="search-close-btn">
+                <div class="icon close-btn"></div>
+            </div>
+        </div>
+        <div class="search-result-container">
+        </div>
+    </div>
+</div>
+
+<script>
+    const searchConfig = {
+        path             : "/search.xml",
+        top_n_per_article: "1",
+        unescape         : "false",
+        trigger: "auto",
+        preload: "false"
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.4.0/dist/search.js"></script>
+<script src="/js/search.js"></script>
+    
+    
+
+  </body>
+</html>
