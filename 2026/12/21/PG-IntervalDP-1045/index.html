@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+
+    <meta name="author" content="kabalts">
+
+
+
+    <meta name="description" content=" ">
+
+
+
+
+
+<title>PG-IntervalDP-1045 | Kabalts&#39;s Blog</title>
+
+
+
+    <link rel="icon" href="/kabalts.ico">
+
+
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Roboto+Mono&display=swap');
+</style>
+
+
+
+    <!-- stylesheets list from _config.yml -->
+    
+    <link rel="stylesheet" href="/css/style.css">
+    
+
+
+
+
+    <!-- scripts list from _config.yml -->
+    
+    <script src="/js/frame.js"></script>
+    
+
+
+
+
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+
+
+
+
+
+  <!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"></head>
+  <body>
+    <div class="mask-border">
+    </div>
+
+    <div class="wrapper">
+
+      <div class="header">
+  <div class="flex-container">
+    <div class="header-inner">
+      <div class="site-brand-container">
+        <a href="/">
+          
+            
+            
+            <img class="logo-img" src="/kabalts.png" alt="logo_image" loading="lazy">
+          
+        </a>
+      </div>
+
+      <div id="menu-btn" class="menu-btn" onclick="toggleMenu()">
+        Menu
+      </div>
+      <nav class="site-nav">
+        <ul class="menu-list">
+          
+            
+              <li class="menu-item">
+                <a href="/">Home</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/archives/">Archive</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/covers/">Covers</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/tag/">Tag</a>
+              </li> 
+                   
+          
+            
+              <li class="menu-item">
+                <a href="/categories/gallery/">Gallery</a>
+              </li> 
+                   
+          
+          
+            <li class="menu-item search-btn">
+              <a href="#">Search</a>
+            </li>
+          
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="/js/menu.js"></script>
+
+
+      <div class="main">
+        <div class="flex-container">
+          <article id="post">
+
+  
+    <div class="post-head">
+    <div class="post-info">
+        <div class="tag-list">
+            
+                
+                    <span class="post-tag">
+                        <a href="/tags/algorithm/">
+                            algorithm
+                        </a>
+                    </span>    
+                           
+            
+        </div>
+        <div class="post-title">
+            
+            
+                PG-IntervalDP-1045
+            
+            
+        </div>
+        <span class="post-date">
+            Dec 21, 2026
+        </span>
+    </div>
+    <div class="post-img">
+        
+            
+            
+            <img src="/covers/%E5%B0%81%E9%9D%A2%E6%96%87%E4%BB%B6%E5%90%8D" alt="featured_image" loading="lazy">
+              
+    </div>
+</div>
+    <div class="post-content">
+    <h1 id="完全信息博弈-Perfect-information-Game"><a href="#完全信息博弈-Perfect-information-Game" class="headerlink" title="完全信息博弈 Perfect-information Game"></a>完全信息博弈 Perfect-information Game</h1><p>以卡码网上的一道题为例<br><a target="_blank" rel="noopener" href="https://kamacoder.com/problempage.php?pid=1045">虚拟棋盘对战</a></p>
+<h2 id="题目描述"><a href="#题目描述" class="headerlink" title="题目描述"></a>题目描述</h2><p>两个玩家在一款虚拟棋盘游戏中对战，棋盘上有一行格子，长度为 n，每个格子上都有不同的分数。玩家 A 和玩家 B 轮流选择一个格子，他们都希望最终获得的总分数更高。规则是，每个玩家可以选择棋盘上的任何一端的格子，然后将该格子上的分数加入自己的总分。游戏结束后，获得最高总分的玩家获胜。<br>两位玩家都非常聪明，他们会采用最优策略来选择格子以最大化自己的得分。</p>
+<h2 id="输入描述"><a href="#输入描述" class="headerlink" title="输入描述"></a>输入描述</h2><p>第一行为一个正整数 n<br>第二行为 n 个正整数</p>
+<h2 id="输出描述"><a href="#输出描述" class="headerlink" title="输出描述"></a>输出描述</h2><p>输出一个整数，为两个玩家中的最高分</p>
+<h2 id="输入示例"><a href="#输入示例" class="headerlink" title="输入示例"></a>输入示例</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">4</span><br><span class="line">10 40 60 20</span><br></pre></td></tr></table></figure>
+
+<h2 id="输出示例"><a href="#输出示例" class="headerlink" title="输出示例"></a>输出示例</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">70</span><br></pre></td></tr></table></figure>
+
+<h2 id="提示信息"><a href="#提示信息" class="headerlink" title="提示信息"></a>提示信息</h2><p>当 A 先选的时候，在最外层的 10 和 20 之间选择 10 了以后，无论 B 怎么选择，60 必定落到 A 手里。所以 A 能拿到70分，B 再聪明也只能拿到60分。</p>
+<h2 id="解答"><a href="#解答" class="headerlink" title="解答"></a>解答</h2><p>这题显然是不能用简单的贪心来解决的，举的例子很好的说明了这一点，按照贪心A必然先选20，那样就会把拿60的机会让给B，A最终就会落败</p>
+<p>显然AB都知道所有格子的分数，信息完全对等，是<code>完全信息博弈</code>。考虑使用<code>动态规划</code>解决：</p>
+<ol>
+<li>用<code>dp[i][j]</code>表示从下标为<code>i</code>的格到下标为<code>j</code>的格一方比另一方最多多拿多少分，显然对于AB而言<code>dp</code>是对等的</li>
+<li>显然有<code>dp[i][i] = point[i]</code></li>
+<li>如果A拿了<code>point[i]</code>，在<code>i+1</code>到<code>j</code>之间B就比A多拿<code>dp[i+1][j]</code>，所以在A拿了<code>point[i]</code>后，A比B多拿<code>point[i] - dp[i+1][j]</code></li>
+<li>如果A拿了<code>point[j]</code>，在<code>i</code>到<code>j-1</code>之间B就比A多拿<code>dp[i][j-1]</code>，所以在A拿了<code>point[j]</code>后，A比B多拿<code>point[j] - dp[i][j-1]</code></li>
+<li>综上所述：<code>i != j</code>时<code>dp[i][j] = max(point[i] - dp[i+1][j], point[j] - dp[i][j-1])</code></li>
+</ol>
+<p>由上面的分析可知，<code>dp</code>要沿对角线更新，为此可以采用<code>len</code>来控制<code>i``j</code>之间的距离，保证更新方向</p>
+<p>具体解答如下</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;algorithm&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    cin &gt;&gt; n;</span><br><span class="line">    <span class="type">int</span> total = <span class="number">0</span>;</span><br><span class="line">    <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">point</span><span class="params">(n, <span class="number">-1</span>)</span></span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span>&amp; k : point) &#123;</span><br><span class="line">        cin &gt;&gt; k;</span><br><span class="line">        total += k;</span><br><span class="line">    &#125;</span><br><span class="line">    vector&lt;vector&lt;<span class="type">int</span>&gt;&gt; <span class="built_in">dp</span>(n, <span class="built_in">vector</span>&lt;<span class="type">int</span>&gt;(n, <span class="number">-1</span>));</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; ++i) dp[i][i] = point[i];</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> len = <span class="number">2</span>; len &lt;= n; ++len) &#123;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i+len<span class="number">-1</span> &lt; n; ++i) &#123;</span><br><span class="line">            <span class="type">int</span> j = i+len<span class="number">-1</span>;</span><br><span class="line">            dp[i][j] = <span class="built_in">max</span>(point[i] - dp[i<span class="number">+1</span>][j], </span><br><span class="line">                           point[j] - dp[i][j<span class="number">-1</span>]);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    cout &lt;&lt; (total+dp[<span class="number">0</span>][n<span class="number">-1</span>])/<span class="number">2</span> &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<p>这里的<code>dp</code>是上对角矩阵，当然也可考虑压缩为<code>一维dp</code>不过需要反向更新即从右下向左上更新（因为要保证<code>dp</code>的前一个元素和当前元素是上一轮的，正向更新会修改当前位置的元素，导致后一个位置的前一个元素被修改），这里的<code>dp[i]</code>表示从<code>point[0]</code>开始到<code>point[n]</code>，最多能领先多少分，如下</p>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;algorithm&gt;</span></span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> std;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span> </span>&#123;</span><br><span class="line">    <span class="type">int</span> n;</span><br><span class="line">    cin &gt;&gt; n;</span><br><span class="line">    <span class="type">int</span> total = <span class="number">0</span>;</span><br><span class="line">    <span class="function">vector&lt;<span class="type">int</span>&gt; <span class="title">point</span><span class="params">(n, <span class="number">-1</span>)</span></span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span>&amp; k : point) &#123;</span><br><span class="line">        cin &gt;&gt; k;</span><br><span class="line">        total += k;</span><br><span class="line">    &#125;</span><br><span class="line">    vector&lt;<span class="type">int</span>&gt; dp = point;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> len = <span class="number">2</span>; len &lt;= n; ++len) &#123;</span><br><span class="line">        <span class="keyword">for</span> (<span class="type">int</span> j = n<span class="number">-1</span>; j &gt;= len<span class="number">-1</span>; j--) &#123;</span><br><span class="line">            <span class="type">int</span> i = j-len<span class="number">+1</span>;</span><br><span class="line">            dp[j] = <span class="built_in">max</span>(point[i] - dp[j], point[j] - dp[j<span class="number">-1</span>]);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    cout &lt;&lt; (total+dp[n<span class="number">-1</span>])/<span class="number">2</span> &lt;&lt; <span class="string">&#x27;\n&#x27;</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+</div> 
+
+<script>
+    window.onload = detectors();
+</script>
+    
+
+
+<div class="post-footer">
+    <div class="h-line-primary"></div>
+    <nav class="post-nav">
+        <div class="prev-item">
+           
+                <div class="icon arrow-left"></div>
+                <div class="post-link">
+                    <a href="/2026/12/19/SPP-Greedy-1040/">SPP-Greedy-1040</a>
+                </div>
+            
+        </div>
+        <div class="next-item">
+            
+        </div>
+    </nav>
+</div>
+
+    
+      <div class="post-comment">
+
+     
+
+     
+    
+    
+
+</div>
+     
+  
+</article>
+        </div>
+      </div>
+      
+      <div class="footer">
+    <div class="flex-container">
+        <div class="footer-text">
+            
+            
+                
+                
+                <a target="_blank" rel="noopener" href="https://www.zhihu.com/people/kabalts">
+                    © kabalts
+                </a> | 
+            
+            
+                Powered by <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a> & <a target="_blank" rel="noopener" href="https://github.com/zoeingwingkei/frame/">Frame</a>
+                
+        </div>
+    </div>
+</div>
+
+    </div>
+
+    
+      <div class="search-popup">
+    <div class="search-popup-overlay">  
+    </div>
+    <div class="search-popup-window" >
+        <div class="search-header">
+            <div class="search-input-container">
+              <input autocomplete="off" autocapitalize="off" maxlength="80"
+                     placeholder="Search Anything" spellcheck="false"
+                     type="search" class="search-input">
+            </div>
+            <div class="search-close-btn">
+                <div class="icon close-btn"></div>
+            </div>
+        </div>
+        <div class="search-result-container">
+        </div>
+    </div>
+</div>
+
+<script>
+    const searchConfig = {
+        path             : "/search.xml",
+        top_n_per_article: "1",
+        unescape         : "false",
+        trigger: "auto",
+        preload: "false"
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/hexo-generator-searchdb@1.4.0/dist/search.js"></script>
+<script src="/js/search.js"></script>
+    
+    
+
+  </body>
+</html>
